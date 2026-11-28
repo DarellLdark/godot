@@ -1,0 +1,34 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Engine build",
+            "group": "build",
+            "type": "shell",
+            "command": "scons",
+
+            "windows": {
+                "args": [
+                    "-j 20",
+                    "platform=windows",
+                    "accesskit=no",
+                    "angle=no"
+                ],
+                "problemMatcher": "$msCompile"
+            },
+            
+            "linux": {
+                "args": [
+                    "-j 20",
+                    "platform=linuxbsd",
+                    "accesskit=no",
+                    "angle=no",
+                    "use_llvm=yes"
+                ],
+            }
+
+        }
+    ]
+}

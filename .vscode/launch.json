@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Godot (MSVC)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "preLaunchTask": "Engine build",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "stopAtEntry": false,
+      "program": "${workspaceFolder}/bin/godot.windows.editor.x86_64.exe",
+      "visualizerFile": "${workspaceFolder}/platform/windows/godot.natvis",
+      "args": ["--editor", "--path", "${config:godot.projectPath}"],
+      "linux": { "presentation": { "hidden": true } }
+    },
+    {
+      "name": "Debug Godot (Clang/LLDB)",
+      "type": "lldb",
+      "request": "launch",
+      "preLaunchTask": "Engine build",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "stopAtEntry": false,
+      "program": "${workspaceFolder}/bin/godot.linuxbsd.editor.x86_64.llvm",
+      "MIMode": "lldb",
+      //"miDebuggerPath": "/usr/bin/lldb-mi", // если LLDB не находится сам
+      "args": ["--editor", "--path", "${config:godot.projectPath}"],
+      "windows": { "presentation": { "hidden": true } }
+    }
+  ]
+}
